@@ -1,4 +1,6 @@
-// O'z serveringizda (VPS) ishga tushirish uchun: npm start
+// FAQAT o'z serveringiz (VPS) yoki kompyuteringiz uchun: npm start
+// Vercel bu faylni ishlatmaydi: u yerda sayt statik beriladi, buyurtmani api/order.js qabul qiladi.
+// (Fayl ataylab "server.js" deb nomlanmagan: Vercel shunday nomli faylni butun sayt serveri deb o'ylab qoladi.)
 // Tashqi kutubxona kerak emas, Node.js 20.6+ yetarli.
 const http = require("http");
 const fs = require("fs");
@@ -43,8 +45,11 @@ http.createServer(async (req, res) => {
 
   const file = STATIC[url.pathname];
   if (req.method === "GET" && file) {
-    res.writeHead(200, { "Content-Type": file[1] });
-    return fs.createReadStream(path.join(__dirname, file[0])).pipe(res);
+    return fs.readFile(path.join(__dirname, file[0]), (err, data) => {
+      if (err) { res.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" }); return res.end("Fayl o‘qilmadi"); }
+      res.writeHead(200, { "Content-Type": file[1] });
+      res.end(data);
+    });
   }
 
   res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });

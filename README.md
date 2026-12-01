@@ -10,7 +10,7 @@ iOS uslubidagi online menyu. Mijoz savatchani to'ldirib "Buyurtma berish"ni bosa
 | `menu.js` | Mahsulotlar, narxlar, yetkazib berish narxi. Sayt ham, server ham shu yerdan o'qiydi |
 | `lib/order.js` | Buyurtmani tekshiradi, summani `menu.js` bo'yicha qayta hisoblaydi va botga yuboradi |
 | `api/order.js` | Vercel uchun `POST /api/order` |
-| `server.js` | O'z serveringiz (VPS) uchun: saytni va API'ni bitta Node.js jarayonida beradi |
+| `local-server.js` | Faqat o'z serveringiz (VPS) yoki kompyuter uchun: saytni va API'ni bitta Node.js jarayonida beradi. Vercel uni ishlatmaydi |
 | `.env.example` | Muhit o'zgaruvchilari namunasi |
 
 Tashqi kutubxona yo'q, `npm install` shart emas.
@@ -29,6 +29,9 @@ Tashqi kutubxona yo'q, `npm install` shart emas.
 2. vercel.com → **Add New → Project** → reponi tanlang.
 3. **Environment Variables** bo'limiga ikkita o'zgaruvchi qo'shing: `BOT_TOKEN` va `ADMIN_CHAT_ID`.
 4. **Deploy** tugmasini bosing. Sayt ham, `/api/order` ham avtomatik ishlaydi.
+5. Tekshirish: `https://<sayt>/api/order` ni brauzerda oching, `BOT_TOKEN` va `ADMIN_CHAT_ID` yonida "bor" yozuvi chiqishi kerak.
+
+> Muhim: loyiha ildizida `server.js`, `app.js` yoki `index.js` nomli fayl bo'lmasin. Vercel bunday faylni butun sayt serveri deb hisoblaydi va sahifalar ochilmay osilib qoladi.
 
 ## 2b. O'z serveringizda (VPS)
 
@@ -54,4 +57,3 @@ Node.js 20.6 yoki undan yangi versiya kerak. Doimiy ishlashi uchun `pm2 start np
 ## Bot ishlamasa
 
 Server botga yubora olmasa, mijozga xato ko'rsatiladi va "Telegram orqali yuborish" tugmasi chiqadi. Bu tugma buyurtma matnini `CONFIG.telegram` akkauntiga tayyor holda ochadi, shuning uchun buyurtma yo'qolmaydi.
-# robbit
